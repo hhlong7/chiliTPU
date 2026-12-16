@@ -2,6 +2,7 @@
 """Render the ChiliTPU demo video: two LeNet-5s go from the Arm core into the TPU and back.
 
     python3 scripts/tpu_video.py            # writes results/figures/video/chilliTPU_two_networks.mp4
+                                            # and a 720p copy under 10 MB (_720p.mp4) for GitHub
     python3 scripts/tpu_video.py --still 30 # one PNG at t = 30 s, for checking the layout
     python3 scripts/tpu_video.py --html     # the same animation as a self-contained web page
 
@@ -51,7 +52,7 @@ PAPER = 30216                    # MEASURED: paper-style build, same workload
 # pair on the board too; its log is not in the repo yet.
 MIX_EQUAL, MIX_DYN, MIX_PAPER = 14111, 14406, 15667
 CLOCK_MHZ = 50
-REPO_URL = "github.com/hhlong7/chilliTPU"        # shown on the last card, for viewers outside the repo
+REPO_URL = "github.com/hhlong7/chiliTPU"        # shown on the last card, for viewers outside the repo
 SCORES = {"A": [-16, -9, 15, 13, -41, -41, -95, 78, -9, 11],     # image 0, label 7
           "B": [15, 39, 87, -9, -39, -29, -11, -34, 23, -79]}    # image 1, label 2
 
@@ -793,7 +794,10 @@ def main() -> int:
             list(ex.map(lambda i: render_frame(i, tmp, rsvg), range(n)))
         swift = Path(__file__).resolve().parent / "frames_to_mp4.swift"
         subprocess.run(["swift", str(swift), str(tmp), str(FPS), str(args.out)], check=True)
-    print(f"tpu_video.py: wrote {n} frames ({n / FPS:.0f} s) to {args.out.relative_to(REPO)}")
+        # a 720p copy under GitHub's 10 MB upload limit, so it can play inline in the README
+        small = args.out.with_name(args.out.stem + "_720p.mp4")
+        subprocess.run(["swift", str(swift), str(tmp), str(FPS), str(small), "1280", "720", "600000"], check=True)
+    print(f"tpu_video.py: wrote {n} frames ({n / FPS:.0f} s) to {args.out.relative_to(REPO)} and {small.name}")
     return 0
 
 
