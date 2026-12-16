@@ -17,7 +17,9 @@ Phuong Nguyen, Andrew Tran
 
 ## Demo
 
-[![ChiliTPU demo: two networks sharing one systolic array](results/figures/video/chilliTPU_cover.png)](results/figures/video/chilliTPU_two_networks.mp4)
+
+https://github.com/user-attachments/assets/35307933-6f91-4b9d-93cf-488b86522b14
+
 
 **[Watch the video (MP4, 112 s)](results/figures/video/chilliTPU_two_networks.mp4)**. It
 follows two LeNet-5s from the Arm core into the TPU and back: network A reads a 7 and network B
