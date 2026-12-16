@@ -12,8 +12,8 @@ point of comparison. **Two LeNet-5s finish in 15,662 cycles: 1.93× faster than 
 the paper's scheme and 2.74× faster than our single-tenant baseline.** Each layer's output
 matches the INT8 golden model bit for bit.
 
-CPE 5350 final project. Team: Long ([@hhlong7](https://github.com/hhlong7)), Carter Oates,
-Phuong Nguyen, Andrew Tran.
+CPE 5350 final project. Team: Long Ho, Carter Oates,
+Phuong Nguyen, Andrew Tran
 
 ## Demo
 
